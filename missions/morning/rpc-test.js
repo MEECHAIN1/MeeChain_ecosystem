@@ -4,8 +4,8 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-// Key ID and Secret should be in .env
-const apiKey = process.env.COINBASE_API_KEY || "141f746f-465e-4090-86f3-feb86fe955e3";
+// Configuration
+const apiKey = process.env.COINBASE_API_KEY || "c53e2a6e-c258-4603-829e-3c9dc41455c7";
 const apiSecret = process.env.COINBASE_API_SECRET; 
 
 if (!apiSecret) {
@@ -31,11 +31,13 @@ async function callRPC() {
     "CB-ACCESS-KEY": apiKey,
     "CB-ACCESS-SIGN": signature,
     "CB-ACCESS-TIMESTAMP": timestamp,
+    "CB-VERSION": "2024-02-16", // Recommended to include version
     "Content-Type": "application/json"
   };
 
   console.log(`\n🧪 ===== COINBASE RPC TEST =====`);
   console.log(`📅 Date: ${new Date().toLocaleString()}`);
+  console.log(`🔑 Key ID: ${apiKey.substring(0, 8)}...`);
   console.log(`🔗 Calling: ${endpoint}...\n`);
 
   try {
@@ -45,7 +47,15 @@ async function callRPC() {
   } catch (error) {
     console.error("❌ API Error:");
     if (error.response) {
+      console.error(`Status: ${error.response.status}`);
       console.error(JSON.stringify(error.response.data, null, 2));
+      
+      if (error.response.status === 401) {
+        console.log("\n💡 Possible causes for 401 Unauthorized:");
+        console.log("1. API Secret is incorrect (ensure no spaces/hidden chars)");
+        console.log("2. API Key is inactive or has incorrect permissions");
+        console.log("3. IP is not whitelisted (if IP restrictions are enabled)");
+      }
     } else {
       console.error(error.message);
     }
