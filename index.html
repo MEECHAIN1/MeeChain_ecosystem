@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeeChain - Claim Your MCB Tokens</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Ethers.js for Web3 Integration -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.umd.min.js"></script>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics-compat.js"></script>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo-container">
+                    <img src="https://www.genspark.ai/api/files/s/ylv9LOpp" alt="MeeChain Logo" class="logo">
+                    <span class="logo-text">MeeChain</span>
+                </div>
+                <div class="nav-links">
+                    <select id="languageSelector" class="language-selector">
+                        <option value="en">🇬🇧 EN</option>
+                        <option value="th">🇹🇭 TH</option>
+                    </select>
+                    <a href="#dashboard" class="nav-link" data-i18n="nav.dashboard">Dashboard</a>
+                    <a href="#activity" class="nav-link" data-i18n="nav.activity">Activity</a>
+                    <a href="#contributors" class="nav-link" data-i18n="nav.contributors">Contributors</a>
+                    <button class="connect-wallet-btn" id="connectWallet">
+                        <i class="fas fa-wallet"></i>
+                        <span data-i18n="nav.connectWallet">Connect Wallet</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span data-i18n="hero.title1">Claim Your</span>
+                    <span class="gradient-text" data-i18n="hero.title2">MCB Tokens</span>
+                    <br><span data-i18n="hero.title3">Now</span>
+                </h1>
+                <p class="hero-subtitle" data-i18n="hero.subtitle">
+                    Join the MeeChain ecosystem and receive your rewards through our decentralized platform
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalClaimed">0</div>
+                        <div class="stat-label" data-i18n="hero.stats.totalClaimed">Total Claimed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeUsers">0</div>
+                        <div class="stat-label" data-i18n="hero.stats.activeUsers">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalRewards">0</div>
+                        <div class="stat-label" data-i18n="hero.stats.totalRewards">Total Rewards</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Claim Section -->
+    <section class="claim-section" id="dashboard">
+        <div class="container">
+            <div class="claim-card">
+                <div class="claim-header">
+                    <h2 data-i18n="claim.title">Claim MCB Tokens</h2>
+                    <div class="status-badge" id="claimStatus">
+                        <i class="fas fa-circle"></i>
+                        <span data-i18n="claim.statusReady">Ready to Claim</span>
+                    </div>
+                </div>
+                
+                <div class="balance-display">
+                    <div class="balance-item">
+                        <span class="balance-label" data-i18n="claim.yourBalance">Your Balance</span>
+                        <div class="balance-value">
+                            <span id="userBalance">0.00</span>
+                            <span class="token-symbol">MCB</span>
+                        </div>
+                    </div>
+                    <div class="balance-item">
+                        <span class="balance-label" data-i18n="claim.availableToClaim">Available to Claim</span>
+                        <div class="balance-value">
+                            <span id="availableClaim">100.00</span>
+                            <span class="token-symbol">MCB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="claim-btn" id="claimBtn">
+                    <span class="btn-icon">
+                        <i class="fas fa-gift"></i>
+                    </span>
+                    <span class="btn-text" data-i18n="claim.claimButton">Claim MCB Now</span>
+                    <span class="btn-glow"></span>
+                </button>
+
+                <div class="claim-info">
+                    <p><i class="fas fa-info-circle"></i> <span data-i18n="claim.claimInfo">Claiming will mint new MCB tokens to your wallet</span></p>
+                </div>
+            </div>
+
+            <!-- System Flow Visualization -->
+            <div class="flow-diagram">
+                <h3 data-i18n="flow.title">System Architecture Flow</h3>
+                <div class="flow-steps">
+                    <div class="flow-step" data-step="1">
+                        <div class="step-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Frontend</h4>
+                            <p>User clicks Claim MEE</p>
+                            <span class="step-status">Active</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="flow-step" data-step="2">
+                        <div class="step-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Backend</h4>
+                            <p>POST /claim verification</p>
+                            <span class="step-status">Idle</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="flow-step" data-step="3">
+                        <div class="step-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>T2P Engine</h4>
+                            <p>mintMEE() execution</p>
+                            <span class="step-status">Idle</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="flow-step" data-step="4">
+                        <div class="step-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Firestore</h4>
+                            <p>Update balance & timeline</p>
+                            <span class="step-status">Idle</span>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="flow-step" data-step="5">
+                        <div class="step-icon">
+                            <i class="fab fa-discord"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Discord</h4>
+                            <p>Notification sent</p>
+                            <span class="step-status">Idle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Timeline Section -->
+    <section class="activity-section" id="activity">
+        <div class="container">
+            <h2 class="section-title">Recent Activity</h2>
+            <div class="timeline-container">
+                <div class="timeline" id="activityTimeline">
+                    <!-- Timeline items will be dynamically added here -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>System Initialized</h4>
+                            <p>MeeChain platform is ready for claims</p>
+                            <span class="timeline-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contributors Section -->
+    <section class="contributors-section" id="contributors">
+        <div class="container">
+            <h2 class="section-title">Top Contributors</h2>
+            <div class="contributors-grid" id="contributorsGrid">
+                <!-- Contributors will be dynamically added here -->
+                <div class="contributor-card">
+                    <div class="contributor-avatar">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="contributor-info">
+                        <h4>Anonymous User</h4>
+                        <p class="contributor-address">0x0000...0000</p>
+                        <div class="contributor-stats">
+                            <span><i class="fas fa-coins"></i> 0 MEE</span>
+                            <span><i class="fas fa-clock"></i> New</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discord Notifications Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <i class="fab fa-discord"></i>
+            <span>Discord Notifications</span>
+            <button class="close-btn" id="closeNotifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Floating Action Button for Notifications -->
+    <button class="fab-notification" id="fabNotification">
+        <i class="fab fa-discord"></i>
+        <span class="notification-badge" id="notificationBadge">0</span>
+    </button>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing your claim...</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Claim Successful!</h3>
+            <p>Your MEE tokens have been minted and added to your balance.</p>
+            <div class="modal-details">
+                <div class="detail-item">
+                    <span>Amount Claimed:</span>
+                    <strong id="claimedAmount">100.00 MEE</strong>
+                </div>
+                <div class="detail-item">
+                    <span>New Balance:</span>
+                    <strong id="newBalance">100.00 MEE</strong>
+                </div>
+            </div>
+            <button class="modal-btn" id="closeSuccessModal">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/firebase-integration.js"></script>
+    <script src="js/web3-integration.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

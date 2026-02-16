@@ -1,0 +1,33 @@
+{
+  "name": "meechain-missions",
+  "version": "1.0.0",
+  "description": "MeeChain Contributor Mission System - Ritualized workflow for ecosystem maintenance",
+  "type": "module",
+  "scripts": {
+    "morning:check": "node missions/morning/check.js",
+    "morning:rpc": "node missions/morning/rpc-test.js",
+    "morning:all": "npm run morning:check && npm run morning:rpc"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "bsc",
+    "meechain",
+    "missions",
+    "contributor"
+  ],
+  "author": "MeeChain Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.13.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.4.1",
+    "ethers": "^6.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
