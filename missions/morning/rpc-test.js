@@ -1,6 +1,8 @@
-const axios = require('axios');
-const crypto = require('crypto');
-require('dotenv').config();
+import axios from 'axios';
+import crypto from 'crypto';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 // Key ID and Secret should be in .env
 const apiKey = process.env.COINBASE_API_KEY || "141f746f-465e-4090-86f3-feb86fe955e3";
