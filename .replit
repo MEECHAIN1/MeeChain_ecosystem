@@ -15,7 +15,7 @@ build = ["npm", "run", "build"]
 publicDir = "dist"
 
 [[ports]]
-localPort = 5173
+localPort = 5000
 externalPort = 80
 
 [agent]
@@ -43,3 +43,8 @@ args = "npm run morning:rpc"
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[userenv]
+
+[userenv.shared]
+COINBASE_API_KEY = "c53e2a6e-c258-4603-829e-3c9dc41455c7"
