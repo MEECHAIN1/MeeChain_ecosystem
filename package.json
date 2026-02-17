@@ -4,6 +4,9 @@
   "description": "MeeChain Contributor Mission System - Ritualized workflow for ecosystem maintenance",
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "morning:check": "node missions/morning/check.js",
     "morning:rpc": "node missions/morning/rpc-test.js",
     "morning:all": "npm run morning:check && npm run morning:rpc"
@@ -19,17 +22,19 @@
   "author": "MeeChain Team",
   "license": "MIT",
   "dependencies": {
-    "@vitejs/plugin-react": "^5.1.4",
-    "axios": "^1.13.5",
+    "@vitejs/plugin-react": "^4.2.0",
+    "axios": "^1.6.7",
     "crypto": "^1.0.1",
     "dotenv": "^16.4.1",
     "ethers": "^6.10.0",
-    "vite": "^7.3.1"
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "vite": "^5.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.11.0"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "^20.0.0"
   }
 }
