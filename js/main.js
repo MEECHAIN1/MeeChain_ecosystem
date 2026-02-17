@@ -539,10 +539,10 @@ const Claim = {
             UI.updateClaimStatus('error', 'Claim Failed');
             alert('An error occurred during the claim process. Please try again.');
         } finally {
-            AppState.claimInProgress = false;
+            AppState.claimInProgress = false,
+            UI.resetFlowAnimation();
+         }
         }
-    }
-};
 
 // ===== Event Listeners =====
 const initEventListeners = () => {
